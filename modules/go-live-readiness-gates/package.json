@@ -1,0 +1,16 @@
+{
+  "name": "go-live-readiness-gates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A go-live gate for a one-time migration that refuses when any readiness criterion lacks fresh evidence of the production scope, including a planted load test on one site only. Negative controls, mutations and an independent go-live oracle. Companion lab for Article 28. Synthetic data only.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/sim.test.ts tests/gate.test.ts tests/controls.test.ts tests/mutation.test.ts tests/oracle.test.ts tests/cli.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

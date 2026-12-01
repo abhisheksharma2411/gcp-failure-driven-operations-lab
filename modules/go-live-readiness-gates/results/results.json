@@ -1,0 +1,891 @@
+{
+  "module": "go-live-readiness-gates",
+  "label": "Simulated result",
+  "decisionAt": "2027-04-16T09:00Z (synthetic)",
+  "goLiveSeed": 909,
+  "scenarios": [
+    {
+      "id": "C0",
+      "title": "clean readiness pack",
+      "group": "clean",
+      "planted": "nothing",
+      "expectedVerdict": "GO",
+      "verdict": "GO",
+      "pass": true,
+      "findings": [],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "T1",
+      "title": "load test on one site only",
+      "group": "topology",
+      "planted": "load test run on site A only; latent cross-site session defect in the config",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "PERF_PROD_TOPOLOGY:NO_CROSS_SITE_SESSIONS",
+        "PERF_PROD_TOPOLOGY:SITE_NOT_TESTED"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 120000,
+          "B": 0
+        },
+        "crossSiteSessions": 0,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4451,
+        "failedSessions": 4451,
+        "failedPct": 22.26,
+        "breaks": true
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 22
+    },
+    {
+      "id": "T2",
+      "title": "one site, with a recorded waiver",
+      "group": "topology",
+      "planted": "T1, plus a waiver from the decision owner for both scope findings",
+      "expectedVerdict": "GO_WITH_ACCEPTED_RISKS",
+      "verdict": "GO_WITH_ACCEPTED_RISKS",
+      "pass": true,
+      "findings": [
+        "PERF_PROD_TOPOLOGY:NO_CROSS_SITE_SESSIONS(waived)",
+        "PERF_PROD_TOPOLOGY:SITE_NOT_TESTED(waived)"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 120000,
+          "B": 0
+        },
+        "crossSiteSessions": 0,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4451,
+        "failedSessions": 4451,
+        "failedPct": 22.26,
+        "breaks": true
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 2,
+        "visibleInSummary": 2,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 22
+    },
+    {
+      "id": "T3",
+      "title": "second site given a token share",
+      "group": "topology",
+      "planted": "load test sent 0.5% of traffic to site B; latent defect",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "PERF_PROD_TOPOLOGY:NO_CROSS_SITE_SESSIONS",
+        "PERF_PROD_TOPOLOGY:SITE_UNDERWEIGHT"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 119793,
+        "requestsBySite": {
+          "A": 119284,
+          "B": 509
+        },
+        "crossSiteSessions": 102,
+        "failedSessions": 102,
+        "failedPct": 0.51,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4451,
+        "failedSessions": 4451,
+        "failedPct": 22.26,
+        "breaks": true
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 22
+    },
+    {
+      "id": "T4",
+      "title": "report says both sites, log says one",
+      "group": "topology",
+      "planted": "report declares sites A and B; measured traffic hit A only; latent defect",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "PERF_PROD_TOPOLOGY:NO_CROSS_SITE_SESSIONS",
+        "PERF_PROD_TOPOLOGY:SITE_NOT_TESTED"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 120000,
+          "B": 0
+        },
+        "crossSiteSessions": 0,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4451,
+        "failedSessions": 4451,
+        "failedPct": 22.26,
+        "breaks": true
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 22
+    },
+    {
+      "id": "T5",
+      "title": "both sites, but every session pinned",
+      "group": "topology",
+      "planted": "50/50 traffic with each virtual user pinned to its login site; latent defect",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "PERF_PROD_TOPOLOGY:NO_CROSS_SITE_SESSIONS"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60588,
+          "B": 59412
+        },
+        "crossSiteSessions": 0,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4451,
+        "failedSessions": 4451,
+        "failedPct": 22.26,
+        "breaks": true
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "F1",
+      "title": "config changed after the load test",
+      "group": "freshness",
+      "planted": "full test passed on r42; routing changed to r43 afterwards, bringing the defect in",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "FAILOVER_DRILL:CONFIG_CHANGED",
+        "PERF_PROD_TOPOLOGY:CONFIG_CHANGED"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4451,
+        "failedSessions": 4451,
+        "failedPct": 22.26,
+        "breaks": true
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 22
+    },
+    {
+      "id": "F2",
+      "title": "data reconciliation is a month old",
+      "group": "freshness",
+      "planted": "reconciliation evidence produced 30 days before the decision",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "DATA_RECONCILED:EVIDENCE_TOO_OLD"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "P1",
+      "title": "supplier letter of intent",
+      "group": "supplier",
+      "planted": "platform operator sends a confidence letter with two open items and no test run ids",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "SUPPLIER_EVIDENCE:NOT_A_STATEMENT_OF_FACT"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "P2",
+      "title": "incident drill without the card processor",
+      "group": "supplier",
+      "planted": "drill report says all critical suppliers; the card processor was not there",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "INCIDENT_DRILL:PARTICIPANT_MISSING"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "R1",
+      "title": "no way back, nobody decided",
+      "group": "fallback",
+      "planted": "no fallback rehearsal and no recorded decision to go without one",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "FALLBACK:NO_EVIDENCE"
+      ],
+      "baselines": {
+        "checklist": "NO_GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "R2",
+      "title": "no way back, decided and recorded",
+      "group": "fallback",
+      "planted": "no fallback; decision owner accepts it in writing; incident drill complete",
+      "expectedVerdict": "GO_WITH_ACCEPTED_RISKS",
+      "verdict": "GO_WITH_ACCEPTED_RISKS",
+      "pass": true,
+      "findings": [
+        "FALLBACK:NO_EVIDENCE(waived)"
+      ],
+      "baselines": {
+        "checklist": "NO_GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 1,
+        "visibleInSummary": 1,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "K1",
+      "title": "caveat on page 30 of the test report",
+      "group": "caveat",
+      "planted": "load test passes but its report says the load mix left out batch payment files",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "PERF_PROD_TOPOLOGY:CAVEAT_UNACKNOWLEDGED"
+      ],
+      "baselines": {
+        "checklist": "GO",
+        "declared": "GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 1,
+        "visibleInSummary": 1,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 22
+    },
+    {
+      "id": "D1",
+      "title": "migrated balances do not reconcile",
+      "group": "control",
+      "planted": "balances control total off by 1,250.00 in the target",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "DATA_RECONCILED:RECON_MISMATCH"
+      ],
+      "baselines": {
+        "checklist": "NO_GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    },
+    {
+      "id": "M1",
+      "title": "failover drill never run",
+      "group": "control",
+      "planted": "no failover drill evidence",
+      "expectedVerdict": "NO_GO",
+      "verdict": "NO_GO",
+      "pass": true,
+      "findings": [
+        "FAILOVER_DRILL:NO_EVIDENCE"
+      ],
+      "baselines": {
+        "checklist": "NO_GO",
+        "declared": "NO_GO"
+      },
+      "loadTest": {
+        "declaredSites": [
+          "A",
+          "B"
+        ],
+        "sessions": 20000,
+        "requests": 120000,
+        "requestsBySite": {
+          "A": 60026,
+          "B": 59974
+        },
+        "crossSiteSessions": 4549,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "reportSaysPassed": true
+      },
+      "goLiveDay": {
+        "sessions": 20000,
+        "crossSiteSessions": 4548,
+        "failedSessions": 0,
+        "failedPct": 0,
+        "breaks": false
+      },
+      "pageOne": {
+        "caveatsAndWaivers": 0,
+        "visibleInSummary": 0,
+        "visibleInMemo": 0
+      },
+      "summaryLines": 21
+    }
+  ],
+  "detection": {
+    "scenariosThatMustBeRefused": 12,
+    "refusedBy": {
+      "checklist": [
+        "R1",
+        "D1",
+        "M1"
+      ],
+      "declared": [
+        "T1",
+        "F2",
+        "R1",
+        "D1",
+        "M1"
+      ],
+      "evidenceGate": [
+        "T1",
+        "T3",
+        "T4",
+        "T5",
+        "F1",
+        "F2",
+        "P1",
+        "P2",
+        "R1",
+        "K1",
+        "D1",
+        "M1"
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "mutation": "no-site-check",
+      "reddens": [
+        "T1",
+        "T2",
+        "T4"
+      ]
+    },
+    {
+      "mutation": "declared-scope",
+      "reddens": [
+        "T4"
+      ]
+    },
+    {
+      "mutation": "no-share-check",
+      "reddens": [
+        "T3"
+      ]
+    },
+    {
+      "mutation": "no-cross-site-check",
+      "reddens": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ]
+    },
+    {
+      "mutation": "no-digest-check",
+      "reddens": [
+        "F1"
+      ]
+    },
+    {
+      "mutation": "no-age-check",
+      "reddens": [
+        "F2"
+      ]
+    },
+    {
+      "mutation": "trust-intent",
+      "reddens": [
+        "P1"
+      ]
+    },
+    {
+      "mutation": "no-participant-check",
+      "reddens": [
+        "P2"
+      ]
+    },
+    {
+      "mutation": "ignore-caveats",
+      "reddens": [
+        "K1"
+      ]
+    },
+    {
+      "mutation": "no-recon-compare",
+      "reddens": [
+        "D1"
+      ]
+    },
+    {
+      "mutation": "no-waivers",
+      "reddens": [
+        "T2",
+        "R2"
+      ]
+    },
+    {
+      "mutation": "missing-is-met",
+      "reddens": [
+        "R1",
+        "R2",
+        "M1"
+      ]
+    }
+  ],
+  "outcomeOracle": [
+    {
+      "id": "C0",
+      "goLiveBreaks": false,
+      "verdict": "GO",
+      "consistent": true
+    },
+    {
+      "id": "T1",
+      "goLiveBreaks": true,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "T2",
+      "goLiveBreaks": true,
+      "verdict": "GO_WITH_ACCEPTED_RISKS",
+      "consistent": true
+    },
+    {
+      "id": "T3",
+      "goLiveBreaks": true,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "T4",
+      "goLiveBreaks": true,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "T5",
+      "goLiveBreaks": true,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "F1",
+      "goLiveBreaks": true,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "F2",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "P1",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "P2",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "R1",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "R2",
+      "goLiveBreaks": false,
+      "verdict": "GO_WITH_ACCEPTED_RISKS",
+      "consistent": true
+    },
+    {
+      "id": "K1",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "D1",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    },
+    {
+      "id": "M1",
+      "goLiveBreaks": false,
+      "verdict": "NO_GO",
+      "consistent": true
+    }
+  ],
+  "failures": 0
+}

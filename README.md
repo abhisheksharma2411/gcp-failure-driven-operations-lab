@@ -13,6 +13,7 @@ one specific claim from its companion article.
 | [`recovery-factory`](modules/recovery-factory) | 6 — Tested disaster recovery | A backup job completing is not evidence of recoverability; provenance is checked rather than exit codes trusted, and completion is independent of correctness |
 | [`landing-zone-controls`](modules/landing-zone-controls) | 9 — Zero-trust landing zone | A guardrail suite that only checks refusals is maximally green on a platform nobody can use, so guardrails and the developer golden path are validated in the same run |
 | [`money-movement-observability`](modules/money-movement-observability) | 22 — Observability for money movement | A synthetic flow can be green on every technical SLO while the ledger does not balance, so business invariants are monitored as first-class signals |
+| [`go-live-readiness-gates`](modules/go-live-readiness-gates) | 28 — A Go-Live Decision Built on Evidence | A go-live gate refuses when any readiness criterion lacks fresh evidence of the production scope, read from measured traffic; a load test on one site of two passes honestly and is still refused |
 
 Planned, created only when the first article that needs them is written:
 zero-trust landing zone (Article 9) and payment observability (Article 22). An empty
