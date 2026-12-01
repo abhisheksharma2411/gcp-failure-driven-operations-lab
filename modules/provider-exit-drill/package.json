@@ -1,0 +1,16 @@
+{
+  "name": "provider-exit-drill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A timed exit drill model for leaving a cloud provider: an exit gate that fails when any critical function lacks a tested path out, in both an orderly and a stressed exit, plus the register of information as generated data. Negative controls, mutations and an independent provider-loss oracle. Companion lab for Article 33. Synthetic data only.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/sim.test.ts tests/gate.test.ts tests/controls.test.ts tests/mutation.test.ts tests/oracle.test.ts tests/register.test.ts tests/cli.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

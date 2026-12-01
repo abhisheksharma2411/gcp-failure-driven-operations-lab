@@ -14,6 +14,7 @@ one specific claim from its companion article.
 | [`landing-zone-controls`](modules/landing-zone-controls) | 9 — Zero-trust landing zone | A guardrail suite that only checks refusals is maximally green on a platform nobody can use, so guardrails and the developer golden path are validated in the same run |
 | [`money-movement-observability`](modules/money-movement-observability) | 22 — Observability for money movement | A synthetic flow can be green on every technical SLO while the ledger does not balance, so business invariants are monitored as first-class signals |
 | [`go-live-readiness-gates`](modules/go-live-readiness-gates) | 28 — A Go-Live Decision Built on Evidence | A go-live gate refuses when any readiness criterion lacks fresh evidence of the production scope, read from measured traffic; a load test on one site of two passes honestly and is still refused |
+| [`provider-exit-drill`](modules/provider-exit-drill) | 33 — Prove You Can Leave Your Cloud Provider | An exit gate fails when any critical function lacks a tested path out in an orderly and a stressed exit, reading coverage from the inventory and time from the drill log; a register Yes and a self-reported drill pass most planted gaps |
 
 Planned, created only when the first article that needs them is written:
 zero-trust landing zone (Article 9) and payment observability (Article 22). An empty

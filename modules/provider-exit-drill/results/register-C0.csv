@@ -1,0 +1,12 @@
+function,ict_service,provider,critical_or_important,data_location,exit_plan_exists,last_tested_orderly_day,last_tested_stressed_day
+AML,bigquery,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+AML,cloud-run,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+AUTH,cloud-run,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+AUTH,cloud-sql,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+AUTH,iam,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+MKT,bigquery,"Google Cloud (synthetic contract)",No,BE,Yes,940,940
+MKT,cloud-storage,"Google Cloud (synthetic contract)",No,BE,Yes,940,940
+PAY,cloud-kms,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+PAY,cloud-run,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+PAY,pubsub,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
+PAY,spanner,"Google Cloud (synthetic contract)",Yes,BE,Yes,940,940
