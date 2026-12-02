@@ -15,6 +15,7 @@ one specific claim from its companion article.
 | [`money-movement-observability`](modules/money-movement-observability) | 22 — Observability for money movement | A synthetic flow can be green on every technical SLO while the ledger does not balance, so business invariants are monitored as first-class signals |
 | [`go-live-readiness-gates`](modules/go-live-readiness-gates) | 28 — A Go-Live Decision Built on Evidence | A go-live gate refuses when any readiness criterion lacks fresh evidence of the production scope, read from measured traffic; a load test on one site of two passes honestly and is still refused |
 | [`provider-exit-drill`](modules/provider-exit-drill) | 33 — Prove You Can Leave Your Cloud Provider | An exit gate fails when any critical function lacks a tested path out in an orderly and a stressed exit, reading coverage from the inventory and time from the drill log; a register Yes and a self-reported drill pass most planted gaps |
+| [`intraday-liquidity-watch`](modules/intraday-liquidity-watch) | 31 — Watching Intraday Liquidity in Near Real Time | A watcher over an at-least-once payment feed tells a person about a synthetic outflow surge within five minutes of the true crossing, and duplicate deliveries do not inflate its totals, because it counts each payment once by its source id in the minute it happened; summing rows or deduplicating on message ids pages ALERT on a calm day |
 
 Planned, created only when the first article that needs them is written:
 zero-trust landing zone (Article 9) and payment observability (Article 22). An empty
